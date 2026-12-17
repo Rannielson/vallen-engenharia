@@ -4,6 +4,11 @@
     <meta charset="utf-8" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style media="(prefers-reduced-motion: no-preference)">
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
     <title>Vallen Engenharia | Projetos e obras</title>
     <meta
       name="description"
@@ -21,34 +26,13 @@
     <link rel="stylesheet" href="site.css" />
     <meta name="theme-color" content="#0e0e0d" />
     <link rel="stylesheet" href="noturna.css" />
-    <script>
-      // Decide before first paint. Internal links and history should stay instant.
-      const visit = performance.getEntriesByType("navigation")[0]?.type;
-      if (
-        matchMedia("(prefers-reduced-motion: no-preference)").matches &&
-        !location.hash &&
-        visit !== "back_forward" &&
-        (visit === "reload" ||
-          !document.referrer.startsWith(new URL("./", location.href).href))
-      ) {
-        document.documentElement.classList.add("opening");
-        // Keep the page usable even if a deferred script fails to load.
-        window.vallenIntroFallback = setTimeout(
-          () => document.documentElement.classList.remove("opening"),
-          3000,
-        );
-      }
-    </script>
     <script defer="" src="assets/vendor/gsap.min.js"></script>
     <script defer="" src="assets/vendor/ScrollTrigger.min.js"></script>
     <script defer="" src="assets/vendor/lenis.min.js"></script>
     <script defer="" src="site.js"></script>
   </head>
   <body class="home index immersive" id="top">
-    <div class="intro" aria-hidden="true">
-      <div class="intro-veil"></div>
-      <div class="intro-mark"></div>
-    </div>
+    <script src="entrada.js"></script>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
     <header>
       <div class="wrap bar">

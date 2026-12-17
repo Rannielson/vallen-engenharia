@@ -283,6 +283,9 @@ footer {
     width: min(68vw, 54vh, 520px);
     transform-origin: top left;
   }
+  .intro-short .intro-mark {
+    width: min(62vw, 45vh, 400px);
+  }
   .intro-mark svg,
   footer .logo svg {
     width: 100%;
@@ -372,7 +375,8 @@ nav a:not(.talk)::after {
   transition: transform 0.3s var(--ease);
 }
 nav a[aria-current]::after {
-  transform: scaleX(1);
+  transform: scaleX(var(--underline, 1));
+  transition: none;
 }
 nav .talk {
   justify-content: center;
@@ -874,7 +878,7 @@ footer .wrap {
     color: var(--paper);
     background-color: var(--gold);
   }
-  nav a:not(.talk):hover::after {
+  nav a:not(.talk, [aria-current]):hover::after {
     transform: scaleX(1);
   }
   .circle:hover {
@@ -1248,9 +1252,6 @@ footer .wrap {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
   ::view-transition-group(root) {
     animation-duration: 0.32s;
   }
@@ -1258,6 +1259,11 @@ footer .wrap {
   ::view-transition-new(root) {
     animation-duration: 0.32s;
     animation-timing-function: ease;
+  }
+  html.opening::view-transition-group(root),
+  html.opening::view-transition-old(root),
+  html.opening::view-transition-new(root) {
+    animation-duration: 0.18s;
   }
   nav.open,
   details[open] > :not(summary),

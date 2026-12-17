@@ -221,9 +221,9 @@ function brandAccents(detail) {
   return clearGuides;
 }
 
-function brandIntro() {
+function brandIntro(intro) {
   const root = document.documentElement;
-  const intro = document.querySelector(".intro");
+  const switching = intro.classList.contains("intro-short");
   const logo = document.querySelector("header .logo svg");
   const mark = intro.querySelector(".intro-mark");
   const copy = logo.cloneNode(true);
@@ -237,12 +237,14 @@ function brandIntro() {
     listeners.abort();
     root.classList.remove("opening");
     intro.remove();
-    slideshow(hero);
+    if (hero) slideshow(hero);
   }
   const timeline = gsap.timeline({ defaults: { ease: "power2.out" } });
   traceBrand(copy, timeline);
+  // Reuse the opening drawing, with a shorter hold for menu navigation.
+  if (switching) timeline.timeScale(2.15);
   timeline
-    .addLabel("reveal", "+=0.5")
+    .addLabel("reveal", switching ? "+=0.08" : "+=0.5")
     .to(
       mark,
       {
@@ -250,23 +252,35 @@ function brandIntro() {
         y: end.top - start.top,
         scale: end.width / start.width,
         duration: 1.1,
-        ease: "power3.inOut",
+        ease: switching ? "power2.inOut" : "power3.inOut",
       },
       "reveal",
     )
     .to(
-      ".intro-veil",
+      intro.querySelector(".intro-veil"),
       { scaleY: 0, duration: 1, ease: "power3.inOut" },
       "reveal+=0.1",
     )
     .call(revealPage);
+  const selected = nav.querySelector("a[aria-current]");
+  if (switching && selected) {
+    timeline.fromTo(
+      selected,
+      { "--underline": 0 },
+      { "--underline": 1, duration: 0.78, clearProps: "--underline" },
+      "reveal+=0.88",
+    );
+  }
   // Once GSAP takes over, the script-loading fallback must not cut the intro short.
   clearTimeout(window.vallenIntroFallback);
 
   // Let the visitor go straight to the page on any deliberate interaction.
   const skip = () => timeline.progress(1);
   // Finish the reveal even if the browser throttles animation frames.
-  const deadline = setTimeout(skip, (timeline.duration() + 1) * 1000);
+  const deadline = setTimeout(
+    skip,
+    (timeline.totalDuration() / timeline.timeScale() + 1) * 1000,
+  );
   listeners.signal.addEventListener("abort", () => clearTimeout(deadline));
   const options = { signal: listeners.signal, passive: true };
   for (const event of ["keydown", "wheel", "click", "pagehide"]) {
@@ -428,17 +442,13 @@ if (dialog) {
 function animations() {
   gsap.registerPlugin(ScrollTrigger);
   let opening;
-  if (hero) {
-    if (
-      document.documentElement.classList.contains("opening") &&
-      motion.matches &&
-      scrollY === 0
-    ) {
-      opening = brandIntro();
-    } else {
-      document.documentElement.classList.remove("opening");
-      slideshow(hero);
-    }
+  const intro = document.querySelector(".intro");
+  if (intro && motion.matches && scrollY === 0) {
+    opening = brandIntro(intro);
+  } else {
+    document.documentElement.classList.remove("opening");
+    intro?.remove();
+    if (hero) slideshow(hero);
   }
   const progress = document.querySelector(".reading");
   if (progress)
@@ -528,7 +538,8 @@ function animations() {
   window.addEventListener("pageshow", refreshLayout);
 }
 if (window.gsap && window.ScrollTrigger) animations();
-else if (hero) {
+else {
   document.documentElement.classList.remove("opening");
-  slideshow(hero);
+  document.querySelector(".intro")?.remove();
+  if (hero) slideshow(hero);
 }
