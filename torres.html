@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Torres Horizonte | Vallen Engenharia</title>
+    <meta
+      name="description"
+      content="Este estudo explora como duas torres podem dividir o mesmo terreno sem concentrar todos os deslocamentos em uma única entrada."
+    />
+    <link rel="icon" href="assets/v.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="assets/vendor/lenis.css" />
+    <link rel="stylesheet" href="site.css" />
+    <meta name="theme-color" content="#0e0e0d" />
+    <link rel="stylesheet" href="noturna.css" />
+    <link rel="stylesheet" href="internas.css" />
+    <script defer="" src="assets/vendor/gsap.min.js"></script>
+    <script defer="" src="assets/vendor/ScrollTrigger.min.js"></script>
+    <script defer="" src="assets/vendor/lenis.min.js"></script>
+    <script defer="" src="site.js"></script>
+  </head>
+  <body class="inner project immersive" id="top">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="./" aria-label="Vallen Engenharia, início">
+          <svg viewBox="0 0 844 128" fill="currentColor" aria-hidden="true">
+            <path
+              d="M0 0h43l42 85 47-85h43l-68 118q-6 10-18 10H76q-11 0-16-10Z"
+            ></path>
+            <path
+              d="M125 128l68-117q6-11 18-11h15q10 0 16 11l67 117h-43l-49-88-49 88Z"
+            ></path>
+            <path d="M313 0h39v94q0 6 6 6h64v28H313Z"></path>
+            <path d="M430 0h39v94q0 6 6 6h65v28H430Z"></path>
+            <path
+              d="M548 0h122v28h-78q-5 0-5 5v18h71v26h-71v17q0 6 6 6h78v28h-98q-25 0-25-25Z"
+            ></path>
+            <path
+              fill="#ffca08"
+              d="M682 0h39l77 78V0h46v128h-46l-73-72v72h-43Z"
+            ></path>
+          </svg>
+        </a>
+        <button class="menu" aria-controls="links" aria-expanded="false">
+          Menu
+          <i></i>
+        </button>
+        <nav id="links" aria-label="Principal">
+          <a href="./">Início</a>
+          <a href="casas.html">Casas de alto padrão</a>
+          <a href="comerciais.html">Obras comerciais</a>
+          <a href="empreendimentos.html" aria-current="location"
+            >Empreendimentos</a
+          >
+          <a href="noticias.html">Notícias</a>
+          <a href="contato.html">Fale conosco</a>
+          <a
+            class="talk"
+            href="https://wa.me/5564992688634"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Fale no WhatsApp</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo" tabindex="-1">
+      <section class="masthead">
+        <div class="photo">
+          <img
+            fetchpriority="high"
+            src="assets/torres.webp"
+            alt="Fachadas envidraçadas das torres vistas de baixo"
+          />
+        </div>
+        <div class="wrap">
+          <div>
+            <span class="tag">Empreendimentos</span>
+            <h1>
+              Torres
+              <em>Horizonte</em><span class="dot">.</span>
+            </h1>
+          </div>
+          <div
+            class="project-pager"
+            role="group"
+            aria-label="Navegar pelos projetos"
+          >
+            <span class="position"
+              ><span class="sr-only">Projeto </span>04<span class="sr-only">
+                de </span
+              ><span class="meter" aria-hidden="true"></span
+              ><span>04</span></span
+            >
+            <a
+              class="circle previous"
+              href="sol.html"
+              aria-label="Projeto anterior, Casa Solar"
+              ><svg
+                class="arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path d="M2 12h19m-8-8 8 8-8 8"></path></svg
+            ></a>
+            <a
+              class="circle"
+              href="bosque.html"
+              aria-label="Próximo projeto, Casa Bosque"
+              ><svg
+                class="arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path d="M2 12h19m-8-8 8 8-8 8"></path></svg
+            ></a>
+            <button class="circle expand" aria-label="Ampliar imagem">
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <dialog aria-label="Imagem de Torres Horizonte">
+        <button class="circle close" aria-label="Fechar imagem" autofocus="">
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m5 5 14 14M5 19 19 5"></path>
+          </svg>
+        </button>
+        <img
+          loading="lazy"
+          src="assets/torres.webp"
+          alt="Fachadas envidraçadas das torres vistas de baixo"
+        />
+      </dialog>
+      <article class="wrap split">
+        <div>
+          <a class="back" href="projetos.html">
+            <svg
+              class="arrow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M2 12h19m-8-8 8 8-8 8"></path>
+            </svg>
+            Todos os projetos
+          </a>
+          <h2>A implantação <em>das torres.</em></h2>
+        </div>
+        <div>
+          <p>
+            Este estudo explora como duas torres podem dividir o mesmo terreno
+            sem concentrar todos os deslocamentos em uma única entrada.
+          </p>
+          <p>
+            A proposta separa o acesso de pedestres da circulação de veículos e
+            organiza as áreas de serviço junto ao núcleo vertical. Na
+            implantação, a distância entre os volumes influencia a luz que chega
+            aos pavimentos inferiores.
+          </p>
+          <a class="cta" href="empreendimentos.html">
+            Ver empreendimentos
+            <i
+              ><svg
+                class="arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path d="M2 12h19m-8-8 8 8-8 8"></path></svg
+            ></i>
+          </a>
+        </div>
+      </article>
+      <a class="next-story wrap" href="bosque.html">
+        <div class="photo">
+          <img loading="lazy" src="assets/casa-bosque.webp" alt="" />
+        </div>
+        <div class="wrap">
+          <span class="tag">Próximo projeto</span>
+          <h2>
+            Casa Bosque
+            <svg
+              class="arrow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M2 12h19m-8-8 8 8-8 8"></path>
+            </svg>
+          </h2>
+        </div>
+      </a>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="logo" href="./" aria-label="Vallen Engenharia, início">
+          <svg viewBox="0 0 844 128" fill="currentColor" aria-hidden="true">
+            <path
+              d="M0 0h43l42 85 47-85h43l-68 118q-6 10-18 10H76q-11 0-16-10Z"
+            ></path>
+            <path
+              d="M125 128l68-117q6-11 18-11h15q10 0 16 11l67 117h-43l-49-88-49 88Z"
+            ></path>
+            <path d="M313 0h39v94q0 6 6 6h64v28H313Z"></path>
+            <path d="M430 0h39v94q0 6 6 6h65v28H430Z"></path>
+            <path
+              d="M548 0h122v28h-78q-5 0-5 5v18h71v26h-71v17q0 6 6 6h78v28h-98q-25 0-25-25Z"
+            ></path>
+            <path
+              fill="#ffca08"
+              d="M682 0h39l77 78V0h46v128h-46l-73-72v72h-43Z"
+            ></path>
+          </svg>
+        </a>
+        <div class="sitemap">
+          <div>
+            <a href="./">Início</a>
+            <a href="empresa.html">A Vallen</a>
+            <a href="projetos.html" aria-current="page">Projetos</a>
+            <a href="noticias.html">Notícias</a>
+            <a href="contato.html">
+              Fale conosco
+              <svg
+                class="arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path d="M2 12h19m-8-8 8 8-8 8"></path>
+              </svg>
+            </a>
+          </div>
+          <div>
+            <a href="./#solucoes">Soluções</a>
+            <a href="casas.html">Casas de alto padrão</a>
+            <a href="comerciais.html">Obras comerciais</a>
+            <a href="empreendimentos.html">Empreendimentos</a>
+            <a href="privacidade.html">Privacidade</a>
+          </div>
+        </div>
+        <div class="legal">
+          <small>© 2026 Vallen Engenharia</small>
+          <a href="#top">
+            Voltar ao topo
+            <svg
+              class="arrow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M2 12h19m-8-8 8 8-8 8"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
